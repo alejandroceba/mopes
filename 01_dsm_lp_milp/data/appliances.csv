@@ -1,0 +1,5 @@
+appliance_id,earliest_start_h,latest_end_h,default_start_h,step_h,kw
+washing_machine,8,21,18,0,2.000000
+washing_machine,8,21,18,1,0.500000
+dishwasher,12,24,20,0,1.800000
+dishwasher,12,24,20,1,0.300000

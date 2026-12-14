@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+benchmark_results/
+environment_check.json

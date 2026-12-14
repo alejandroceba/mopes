@@ -1,0 +1,28 @@
+# Canonical complete environment for students, lecturers and CI.
+# Use a NEW 64-bit Python 3.11 environment, not system Python 3.14.
+# conda env create -f environment.yml
+# Or: python -s -m pip install -r requirements.txt
+# Direct scientific/ML versions are pinned; transitive packages are not a lockfile.
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+scikit-learn==1.4.2
+matplotlib==3.8.4
+seaborn==0.13.2
+cmcrameri==1.9
+jupyterlab>=4,<5
+ipykernel>=6.29,<7
+
+# CPU course stack. No CUDA toolkit or GPU is required.
+# TensorFlow CPU has no macOS ARM wheel under this distribution name.
+tensorflow-cpu==2.15.1; sys_platform != "darwin" or platform_machine != "arm64"
+tensorflow==2.15.1; sys_platform == "darwin" and platform_machine == "arm64"
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.1.2+cpu; sys_platform == "win32" or sys_platform == "linux"
+torch==2.1.2; sys_platform == "darwin"
+gymnasium==0.28.1
+stable-baselines3==2.2.1
+
+# Diagnostics and automated validation.
+psutil>=5.9,<7
+unittest-xml-reporting>=3.2,<4

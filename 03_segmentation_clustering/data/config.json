@@ -1,0 +1,15 @@
+{
+  "teams": 5,
+  "customers_per_team": 24,
+  "k_range": [
+    2,
+    8
+  ],
+  "fast_iterations": 150,
+  "full_iterations": 1000,
+  "seeds": [
+    42,
+    43,
+    44
+  ]
+}

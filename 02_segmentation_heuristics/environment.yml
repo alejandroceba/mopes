@@ -1,0 +1,12 @@
+name: energy-algorithmics
+channels:
+  - conda-forge
+variables:
+  # Prevent unrelated pip --user packages from leaking into this environment.
+  PYTHONNOUSERSITE: "1"
+dependencies:
+  # Independent of the Python version in base or installed system-wide.
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt
