@@ -1,0 +1,49 @@
+# Course environment for MOPES (Python 3.11, CPU only, no GPU or CUDA required).
+# Create it with:  uv sync
+# Run commands in it with:  uv run python tools/check_environment.py --full
+# Direct scientific/ML versions are pinned here; uv.lock pins every transitive package.
+[project]
+name = "mopes"
+version = "0.1.0"
+description = "Exercise environment for Machine Learning and Optimization in Energy Systems"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==2.1.4",
+    "scipy==1.11.4",
+    "scikit-learn==1.4.2",
+    "matplotlib==3.8.4",
+    "seaborn==0.13.2",
+    "cmcrameri==1.9",
+    "jupyterlab>=4,<5",
+    "ipykernel>=6.29,<7",
+
+    # CPU course stack. TensorFlow CPU has no macOS ARM wheel under this distribution name.
+    "tensorflow-cpu==2.15.1; sys_platform != 'darwin' or platform_machine != 'arm64'",
+    "tensorflow==2.15.1; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "torch==2.1.2+cpu; sys_platform == 'win32' or sys_platform == 'linux'",
+    "torch==2.1.2; sys_platform == 'darwin'",
+    "gymnasium==0.28.1",
+    "stable-baselines3==2.2.1",
+
+    # Diagnostics and automated validation. pip is kept because tools/check_environment.py runs `pip check`.
+    "pip",
+    "psutil>=5.9,<7",
+    "unittest-xml-reporting>=3.2,<4",
+]
+
+[tool.uv]
+# Course material, not an installable library: install dependencies only, do not build the project.
+package = false
+
+# The +cpu torch wheels live only on the PyTorch index. "explicit" keeps every other package on PyPI.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
