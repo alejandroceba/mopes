@@ -35,7 +35,7 @@ Whatever you choose, define:
 - **Escaping local optima:** how the method accepts worse solutions or diversifies (temperature, tabu list, population, perturbation).
 - **Stopping rule:** an iteration budget from `config.json` (`fast_iterations`, `full_iterations`).
 
-Track the current and the best solution separately and return the best one; record the best objective per iteration. Use a seed so that runs are reproducible. A useful building block: for fixed medoids, the equal-size assignment can be solved exactly by repeating each medoid as 24 slots and solving the assignment problem with `scipy.optimize.linear_sum_assignment`. Compare random starts with the Part A start for at least three seeds. Implement the method as `metaheuristic` in `student_templates/segmentation.py`.
+Track the current and the best solution separately and return the best one; record the best objective per iteration. Use a seed so that runs are reproducible. A useful building block: for fixed medoids, the equal-size assignment can be solved exactly with `scipy.optimize.linear_sum_assignment`. Keep every medoid in its own team and assign the other 92 customers to 23 slots per medoid. Repeating each medoid as 24 slots for all 96 customers is not enough: squared distances violate the triangle inequality, so the solver may move a medoid into another team. Compare random starts with the Part A start for at least three seeds. Implement the method as `metaheuristic` in `student_templates/segmentation.py`.
 
 ## Submission
 

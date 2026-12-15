@@ -72,10 +72,22 @@ class Metaheuristic(unittest.TestCase):
         x = np.array([[0.], [1.], [8.], [9.]])
         d = cdist(x, x, "sqeuclidean")
         labels, score = balanced_assignment(d, [0, 3])
+        # Enumerate every equal split that keeps medoid 0 left and medoid 3 right.
         exact = min(sum(d[i, 0 if i in left else 3] for i in range(4))
-                    for left in itertools.combinations(range(4), 2))
+                    for left in itertools.combinations(range(4), 2) if 0 in left and 3 not in left)
         self.assertEqual(score, exact)
         self.assertEqual(np.bincount(labels).tolist(), [2, 2])
+
+    def test_balanced_assignment_keeps_medoids_in_their_teams(self):
+        # Squared distances violate the triangle inequality: plain slots per medoid would put
+        # medoid 2 (at 1) into the team of medoid 3 (at 2) and both customers at 0 into team 0
+        # (cost 3), so medoid 2 would not belong to its own team.
+        x = np.array([[0.], [0.], [1.], [2.]])
+        d = cdist(x, x, "sqeuclidean")
+        labels, score = balanced_assignment(d, [2, 3])
+        np.testing.assert_array_equal(labels[[2, 3]], [0, 1])
+        self.assertEqual(np.bincount(labels).tolist(), [2, 2])
+        self.assertAlmostEqual(score, 5.0)
 
     def test_metaheuristic_feasible_reproducible_and_monotone(self):
         x, d = instance(12, 5)

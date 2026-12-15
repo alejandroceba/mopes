@@ -23,7 +23,8 @@ def improve_segments(distance, medoids, labels, max_rounds=100):
 
 def balanced_assignment(distance, medoids):
     """Part B: exact equal-size assignment for fixed medoids.
-    Return labels (length n), cost.
+    Each medoid stays in its own group (labels[medoids[g]] == g); the other customers
+    fill the remaining places. Return labels (length n), cost.
     """
     raise NotImplementedError("Solve capacitated assignment exactly")
 

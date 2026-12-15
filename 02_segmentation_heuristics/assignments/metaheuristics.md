@@ -18,7 +18,7 @@ Notation: $f$ objective (minimized), $x$ current solution, $x^{\ast}$ best solut
 | Grey wolf | pack, continuous | $\lvert A\rvert > 1$ in early iterations | random keys as for particle swarm |
 | Beluga whale | population, continuous | exploration phase, Lévy flight, whale fall | random keys as for particle swarm |
 
-In every variant the teams follow from the medoids by the exact equal-size assignment (24 slots per medoid, `scipy.optimize.linear_sum_assignment`). Every decoded solution is then feasible.
+In every variant the teams follow from the medoids by the exact equal-size assignment: every medoid stays in its own team, the other customers fill 23 slots per medoid (`scipy.optimize.linear_sum_assignment`). Every decoded solution is then feasible.
 
 ## Particle swarm optimization (PSO)
 

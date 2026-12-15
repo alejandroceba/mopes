@@ -86,9 +86,11 @@ Repeat both until nothing changes. Team sizes stay $Q$.
 
 ## Gap of the greedy step
 
-Exact assignment for fixed medoids, solved as an assignment problem with $Q$ slots per medoid (Hungarian algorithm, `scipy.optimize.linear_sum_assignment`):
+Exact assignment for fixed medoids: every medoid stays in its own team, the other customers fill $Q - 1$ slots per medoid (Hungarian algorithm, `scipy.optimize.linear_sum_assignment`):
 
-$$\min_{z} \sum_{i \in I} \sum_{g \in G} c_{ig}\, z_{ig} \quad \text{s.t.} \quad \sum_{g \in G} z_{ig} = 1 \ \ \forall i, \qquad \sum_{i \in I} z_{ig} = Q \ \ \forall g, \qquad z_{ig} \in \{0, 1\}$$
+$$\min_{z} \sum_{i \in I} \sum_{g \in G} c_{ig}\, z_{ig} \quad \text{s.t.} \quad \sum_{g \in G} z_{ig} = 1 \ \ \forall i, \qquad \sum_{i \in I} z_{ig} = Q \ \ \forall g, \qquad z_{m_g g} = 1 \ \ \forall g, \qquad z_{ig} \in \{0, 1\}$$
+
+Without $z_{m_g g} = 1$, the solver may move a medoid into another team: squared distances violate the triangle inequality.
 
 $$\text{gap} = \frac{F_{\text{regret}} - F_{\text{exact}}}{F_{\text{exact}}}$$
 
